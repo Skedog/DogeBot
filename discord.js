@@ -27,17 +27,12 @@ async function connect() {
 	discordClient.on('ready', () => {
 		log.info('Now monitoring Discord chat');
 	});
-	discordClient.on('error', (err) => {
-		log.error('Discord client error', err);
-	});
+	discordClient.on('error', () => {});
 }
 
 function monitorDiscordChat() {
 	discordClient.on('message', message => {
 		handleChatMessage(message);
-	});
-	discordClient.on('error', error => {
-		console.log('An error occurred with the discord API:' + error);
 	});
 }
 
