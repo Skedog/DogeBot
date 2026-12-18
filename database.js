@@ -7,7 +7,7 @@ class Database {
 		const mongoConfig = JSON.parse(process.env.APP_CONFIG);
 		const dbStr = 'mongodb://' + mongoConfig.mongo.user + ':' + process.env.MONGO_PASSWORD + '@' + mongoConfig.mongo.hostString;
 		try {
-			const conn = await mongo.connect(dbStr, {useUnifiedTopology: true});
+			const conn = await mongo.connect(dbStr);
 			module.exports.db = conn.db(mongoConfig.db);
 			log.info('Connected to database');
 			return _this.constants();

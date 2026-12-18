@@ -1,4 +1,7 @@
-// "use strict";
+process.on('unhandledRejection', (reason, promise) => {
+	if (reason === 'Unable to connect.') return;
+});
+
 const log = require('npmlog');
 const database = require('./database.js');
 const twitch = require('./twitch.js');
